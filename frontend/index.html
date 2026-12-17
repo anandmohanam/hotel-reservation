@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <style id="antiClickjack">html { display: none !important; }</style>
+    <script>
+      // Clickjacking fallback for hosts that forget the X-Frame-Options / CSP headers:
+      // only reveal the page when it is not inside a frame, otherwise break out of it.
+      if (window.self === window.top) {
+        document.getElementById('antiClickjack').remove();
+      } else {
+        window.top.location = window.self.location;
+      }
+    </script>
+    <script>
+      // Apply the saved / system theme before first paint to avoid a light flash in dark mode.
+      (function () {
+        try {
+          var t = localStorage.getItem('hotel.theme');
+          if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="description" content="Great Indian Hotel – book rooms and suites with live availability." />
+    <title>Great Indian Hotel</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
